@@ -110,8 +110,9 @@ function EM(){return MODULES.map(m=>({...m,subs:subs(m)}))}
 let ALL={};
 function buildAll(){ALL={};MODULES.forEach(m=>subs(m).forEach(s=>{(ALL[s[0]]=ALL[s[0]]||{name:s[1],mods:[]}).mods.push(m.id)}))}
 buildAll();
+function norm(x){return x.toUpperCase().replace(/\s+/g," ").replace(/\b(?!TERM )([A-Z]{4}) (\d{4})\b/g,"$1$2")}
 function autoAlt(x){
-  const t=x.toUpperCase();
+  const t=norm(x);
   MODULES.forEach(m=>m.subs.forEach(s=>{if(s[3]&&t.includes(s[3][0])&&!t.includes(s[0]))alt[s[0]]=true}));
   saveAlt();buildAll();
 }
@@ -214,20 +215,20 @@ async function pdfText(file){
   return out;
 }
 function importTranscript(x){autoAlt(x);
-  const t=x.replace(/\s+/g," ").toUpperCase(),hits=[...t.matchAll(/\b[A-Z]{4}[0-9]{4}\b/g)];
+  const t=norm(x),hits=[...t.matchAll(/\b[A-Z]{4}[0-9]{4}\b/g)];
   let n=0,other=0,nomark=0;
   hits.forEach((h,i)=>{
     const c=h[0];
     if(!ALL[c]){other++;return}
     const seg=t.slice(h.index+8,i+1<hits.length?hits[i+1].index:t.length);
     const g=seg.match(/\b(\d{1,3})\s+(?:HD|DN|CR|PS|FL|UF|AF)\b/)||seg.match(/\b(?:HD|DN|CR|PS|FL|UF|AF)\s+(\d{1,3})\b/);
-    if(g&&+g[1]<=100){marks[c]=+g[1];n++}else nomark++;
+      if(g&&+g[1]<=100){marks[c]=+g[1];n++}else{if(!plan.subs.includes(c))plan.subs.push(c);nomark++}
   });
-  tmsg=hits.length?`Entered marks for ${n} subject${n===1?"":"s"}${nomark?"; "+nomark+" had no readable mark":""}${other?"; "+other+" other course"+(other===1?"":"s")+" ignored":""}.`:(x.trim()?"No course codes found in that text.":"No text found in that file. A scanned PDF has no readable text, so paste the text instead.");
-  save();render();
+  ${nomark?"; added "+nomark+" subject"+(nomark===1?"":"s")+" with no mark yet to your plan":""}
+    save();savePlan();render();
 }
 function importText(x){autoAlt(x);
-  const codes=[...new Set(x.toUpperCase().match(/\b[A-Z]{4}[0-9]{4}\b/g)||[])];
+  const codes=[...new Set(norm(x).match(/\b[A-Z]{4}[0-9]{4}\b/g)||[])];
   const hit=codes.filter(c=>ALL[c]),extra=codes.filter(c=>!ALL[c]);
   plan.subs=[...new Set([...plan.subs,...hit])];plan.extra=[...new Set([...plan.extra,...extra])];
   msg=codes.length?`Found ${hit.length} subject${hit.length===1?"":"s"} that count towards exemptions${extra.length?" and "+extra.length+" that do not":""}.`:(x.trim()?"No course codes found in that text.":"No text found in that file. A scanned PDF has no readable text, so paste the codes instead.");
