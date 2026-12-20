@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Exemption Tracker</title>
-<meta name="claude:search" content="A dark-themed tracker for UNSW Actuarial Studies exemptions, styled like a game boss tracker. Enter marks for UNSW subjects under each actuarial module, and see whether each module is exempted, partial, upcoming or not exempted. Import a timetable to see which modules you can no longer exempt, or import a transcript to fill in marks. Also called an actuarial exemption checklist.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;--bg:#0d0c0b;--card:#12110f;--line:#2b2722;--text:#ece7df;--mute:#8f887c;--gold:#c9a54a;--ok:#74b383;--bad:#cf6b5f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -116,7 +115,7 @@ function autoAlt(x){
   MODULES.forEach(m=>m.subs.forEach(s=>{if(s[3]&&t.includes(s[3][0])&&!t.includes(s[0]))alt[s[0]]=true}));
   saveAlt();buildAll();
 }
-const DISC=`<details class="disc"><summary>Disclaimer</summary><p>UNSW Handbook: Students may replace ACTL2131 with the two courses MATH2901 Higher Theory of Statistics and MATH2931 Higher Linear Models. If students make this replacement, MATH2901 will count towards ACTL2131, and MATH2931 will be counted towards a major where this course is required or as a Business elective.</p><p>This substitution is recommended for students undertaking a double degree with Advanced Mathematics or a Bachelor of Science majoring in Statistics.</p></details>`;
+const DISC=`<details class="disc"><summary>Disclaimer</summary><p>UNSW Handbook: Students may replace ACTL2131 with the two courses MATH2901 Higher Theory of Statistics and MATH2931 Higher Linear Models. If students make this replacement, MATH2901 will count towards ACTL2131, and MATH2931 will be counted towards a major where this course is required or as a Business elective.</p><p>For students taking Actuarial Studies/Advanced Mathematics and also Actuarial Studies/Science (majoring in Statistics), replacing ACTL2131 with MATH2901 and MATH2931 is recommended as both MATH courses are still needed to fulfil the Advanced Mathematics and Statistics component of the double degree.</p><p>For students taking Actuarial Studies/Science (majoring in Mathematics), MATH2931 is not a necessary component of the Mathematics major, so taking either ACTL2131 with MATH2901, or MATH2901 and MATH2931 is up to personal preference.</p><p>For remaining students taking Actuarial Studies with other double degrees, or a single Actuarial Studies degree, taking MATH2901 and MATH2931 is not required, so ACTL2131 is satisfactory by itself.</p></details>`;
 function altBar(s){
   const o=s[3],use=s[0]!==o,a=use?s[0]:s[4][0];
   const b=(c,v,on)=>`<button class="alt${on?" on":""}" data-a="${o}" data-v="${v}" aria-pressed="${on}">${c}</button>`;
