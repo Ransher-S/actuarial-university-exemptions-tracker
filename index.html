@@ -191,7 +191,7 @@ function render(){
   document.getElementById("t-tt").setAttribute("aria-selected",tab==="tt");
   document.getElementById("sub").textContent="UNSW Actuarial Studies, "+(year<=2025?"2021 to 2025":"2026 to 2027")+" starts";
   document.querySelectorAll("#years button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.y===year));
-  document.getElementById("yrnote").textContent=year<=2025?"2021 to 2025 starts: CB1 is 6/10 COMM1140, 2/10 COMM1170 and 2/10 COMM1180.":"2026 and 2027 starts: COMM1240 is the only subject recognised for CB1.";
+  document.getElementById("yrnote").textContent=year<=2025?"2021 to 2025 starts.":"2026 and 2027 starts.";
   const v=document.getElementById("view");
   if(tab==="mod"){
     v.innerHTML=EM().map((m,i)=>{
