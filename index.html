@@ -269,6 +269,14 @@ function importText(x){autoAlt(x);
 document.getElementById("t-tt").onclick=()=>{tab="tt";render()};
 document.getElementById("t-mod").onclick=()=>{tab="mod";render()};
 document.getElementById("t-ex").onclick=()=>{tab="ex";render()};
+function setTheme(t){
+  if(t==="light")document.documentElement.dataset.theme="light";else delete document.documentElement.dataset.theme;
+  document.getElementById("theme").textContent=t==="light"?"Dark mode":"Light mode";
+  try{localStorage.setItem(KEY+"-theme",t)}catch(e){}
+}
+document.getElementById("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
+let th="dark";try{th=localStorage.getItem(KEY+"-theme")==="light"?"light":"dark"}catch(e){}
+setTheme(th);
 let armed=false,timer;
 document.getElementById("reset").onclick=e=>{
   const b=e.target;
