@@ -120,7 +120,7 @@ const MQ=[
  {id:"CB1",prog:F,name:"Business Finance",need:65,subs:[["ACST2052","Finance and Financial Reporting",100]]},
  {id:"CB2",prog:F,name:"Business Economics",need:65,note:"ECON1020 and ECON1021 mapping not yet confirmed in a Macquarie unit guide",subs:[["ECON1020","Economics and Business Strategy",50],["ECON1021","Economics and the Global Economy",50]]},
  {id:"ACC",prog:A,name:"Actuarial Control Cycle",need:65,subs:[["ACST4002","Actuarial Control Cycle 1",50],["ACST4003","Actuarial Control Cycle 2",50]]},
- {id:"DSP",prog:A,name:"Data Science Principles",need:65,note:"Macquarie mapping not added yet",subs:[]}
+ {id:"DSP",prog:A,name:"Data Science Principles",need:65,subs:[["ACST4005","Actuarial Data Analytics",100]]}
 ];
 let uni="unsw";try{if(localStorage.getItem(KEY+"-uni")==="mq")uni="mq"}catch(e){}
 let MODULES=uni==="mq"?MQ:UNSW,MN=uni==="mq"?60:50;
