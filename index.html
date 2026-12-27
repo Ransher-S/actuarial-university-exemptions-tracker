@@ -179,6 +179,7 @@ function calc(m0){
   const avg=m.subs.reduce((a,s)=>a+marks[s[0]]*s[2],0)/tw;
   return{st:avg>=m.need?"ok":"bad",label:avg>=m.need?"Exempted":"Not exempted",avg,n:got.length,low};
 }
+function wt(w){return Math.abs(w-100/3)<1e-9?"1/3":(+w.toFixed(1))+"%"}
 function tag(r){return `<span class="tag s-${r.st}">${r.label}</span>`}
 function badge(c){
   if(marks[c]!==undefined)return"";
@@ -219,13 +220,13 @@ function render(){
     v.innerHTML=EM().map((m,i)=>{
       const r=res[i];
       return (i===0||MODULES[i-1].prog!==m.prog?`<h3 class="grp">${m.prog}</h3>`:"")+`<section class="card"><div class="ch"><h2>${m.id} ${m.name}</h2><span>${r.n}/${m.subs.length} subjects counted</span></div>`+
-      m.subs.map(s=>(s[3]?altBar(s):"")+`<div class="row"><div><div><span class="nm">${s[1]}</span><span class="w">${+s[2].toFixed(1)}% weighting</span></div><div class="meta">${s[0]}${badge(s[0])}</div></div>
+      m.subs.map(s=>(s[3]?altBar(s):"")+`<div class="row"><div><div><span class="nm">${s[1]}</span><span class="w">${wt(s[2])} weighting</span></div><div class="meta">${s[0]}${badge(s[0])}</div></div>
       <div class="in"><label for="m-${i}-${s[0]}">Mark</label><input id="m-${i}-${s[0]}" data-c="${s[0]}" type="number" min="0" max="100" inputmode="decimal" placeholder="0-100" value="${marks[s[0]]??""}"></div></div>`).join("")+
       `${needLine(r)}<div class="res"><span>Required: ${m.need}${r.avg!==null?" | Your mark: "+r.avg.toFixed(1):r.part!=null?" | Your mark so far: "+r.part.toFixed(1)+" ("+r.n+" of "+m.subs.length+" subjects)":""}${r.low?" | A mark below "+MN+" does not count":""}${r.miss&&r.miss.length&&(plan.full||plan.subs.length)?" | "+(plan.full?"Not in your plan: ":"Not in your plan yet: ")+r.miss.join(", "):""}${m.note?" | "+m.note:""}</span>${tag(r)}</div>${m.subs.some(s=>s[3])?DISC:""}</section>`;
     }).join("");
   }else{
     if(tab==="tt")v.innerHTML=ttView();else v.innerHTML=`<div class="card scroll"><table><thead><tr><th>Module</th><th>Subjects</th><th>Required</th><th>Your marks</th><th>Your average</th><th>Status</th></tr></thead><tbody>`+
-    EM().map((m,i)=>{const r=res[i];return `<tr><td><strong>${m.id}</strong> ${m.name}</td><td>${m.subs.map(s=>s[0]+" ("+(+s[2].toFixed(1))+"%)").join("<br>")}</td><td>${m.need}</td><td>${m.subs.map(s=>marks[s[0]]!==undefined?marks[s[0]]:"-").join("<br>")}</td><td>${r.avg!==null?r.avg.toFixed(1):r.part!=null?r.part.toFixed(1)+" (In Progress)":"-"}</td><td>${tag(r)}${plan.full&&r.miss&&r.miss.length?`<div class="meta">Not in plan: ${r.miss.join(", ")}</div>`:""}</td></tr>`}).join("")+`</tbody></table></div>`;
+    EM().map((m,i)=>{const r=res[i];return `<tr><td><strong>${m.id}</strong> ${m.name}</td><td>${m.subs.map(s=>s[0]+" ("+wt(s[2])+")").join("<br>")}</td><td>${m.need}</td><td>${m.subs.map(s=>marks[s[0]]!==undefined?marks[s[0]]:"-").join("<br>")}</td><td>${r.avg!==null?r.avg.toFixed(1):r.part!=null?r.part.toFixed(1)+" (In Progress)":"-"}</td><td>${tag(r)}${plan.full&&r.miss&&r.miss.length?`<div class="meta">Not in plan: ${r.miss.join(", ")}</div>`:""}</td></tr>`}).join("")+`</tbody></table></div>`;
   }
 }
 document.getElementById("view").addEventListener("change",e=>{
