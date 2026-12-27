@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try{if(localStorage.getItem("exemption-tracker-v1-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{if(localStorage.getItem("exemption-tracker-v1-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}try{if(localStorage.getItem("exemption-tracker-v1-uni")==="mq")document.documentElement.dataset.uni="mq"}catch(e){}</script>
 <style>
 :root{color-scheme:dark;--sub:#0f0e0c;--bg:#0d0c0b;--card:#12110f;--line:#2b2722;--text:#ece7df;--mute:#8f887c;--gold:#c9a54a;--ok:#74b383;--bad:#cf6b5f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
@@ -74,6 +74,11 @@ input[type=file]{color:var(--mute);font-size:14px;max-width:100%}
 .disc{padding:14px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .disc summary{cursor:pointer;color:var(--text)}
 .disc p{margin:10px 0 0}
+:root[data-uni="mq"]{--gold:#e0414f}
+:root[data-uni="mq"] .s-part{color:#f0775f;border-color:#f0775f}
+:root[data-uni="mq"] .note{border-color:#6b2229;color:#e58a93}
+:root[data-uni="mq"] .tg-in{border-color:#6b2229}
+:root[data-uni="mq"][data-theme="light"] .note{color:#a3202f}
 </style>
 </head>
 <body>
@@ -114,7 +119,7 @@ const UNSW=[
 const KEY="exemption-tracker-v1";
 const MQ=[
  {id:"CS1",prog:F,name:"Actuarial Statistics",need:65,subs:[["STAT2371","Statistics",100/3],["STAT2372","Probability",100/3],["ACST3061","Actuarial Statistics",100/3]]},
- {id:"CS2",prog:F,name:"Risk Modelling and Survival Analysis",need:65,subs:[["ACST3058","Survival Models",100/3],["ACST3060","Quantitative Methods for Risk Analysis",100/3],["ACST3059","PACE: Actuarial Modelling (CS2 Components Only)",100/3]]},
+ {id:"CS2",prog:F,name:"Risk Modelling and Survival Analysis",need:65,subs:[["ACST3058","Survival Models",100/3],["ACST3060","Quantitative Methods for Risk Analysis",100/3],["ACST3059","PACE: Actuarial Modelling (CS2 components only)",100/3]]},
  {id:"CM1",prog:F,name:"Actuarial Mathematics for Modelling",need:65,subs:[["ACST2002","Mathematics of Finance",50],["ACST2055","Contingent Payments",50]]},
  {id:"CM2",prog:F,name:"Economic Modelling",need:65,subs:[["ACST3006","Quantitative Asset and Liability Modelling 1",50],["ACST3007","Quantitative Asset and Liability Modelling 2",50]]},
  {id:"CB1",prog:F,name:"Business Finance",need:65,subs:[["ACST2052","Finance and Financial Reporting",100]]},
@@ -210,6 +215,7 @@ function render(){
   document.getElementById("t-ex").setAttribute("aria-selected",tab==="ex");
   document.getElementById("t-tt").setAttribute("aria-selected",tab==="tt");
   document.getElementById("sub").textContent=uni==="mq"?"Macquarie University Actuarial Studies":"UNSW Actuarial Studies, "+(year<=2025?"2021 to 2025":"2026 to 2027")+" starts";
+  document.documentElement.dataset.uni=uni;
   document.querySelectorAll("#unis button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.u===uni));
   document.getElementById("years").style.display=uni==="unsw"?"flex":"none";
   document.getElementById("note").textContent=uni==="mq"?"Macquarie mappings come from Macquarie unit guides and can change between years. Confirm with Macquarie and the Actuaries Institute before relying on this.":"Mappings follow the UNSW Risk & Actuarial exemption guidelines for students commencing in 2021 or later. Confirm with the School and the Actuaries Institute before relying on this.";
